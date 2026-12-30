@@ -510,14 +510,14 @@ function agentRows(s, c) {
 }
 const docMeta = s => `<div class="bmeta">${s.party ? `<span>Account of <b>${esc(s.party)}</b></span>` : ''}<span>Vehicle no. <b>${esc(s.vehicle || '—')}</b></span><span>Product <b>${esc(s.product || '—')}</b></span>${s.dest ? `<span>To <b>${esc(s.dest)}</b></span>` : ''}<span>${esc(s.code)} · ${esc(fd(s.date || today()))}</span></div>`;
 const rowsHtml = R => R.map(r => `<div class="br ${r.k}"><span class="bl"><span>${esc(r.en)}</span>${r.ur ? `<span class="ur">${esc(r.ur)}</span>` : ''}</span><b>${esc(r.v)}</b></div>`).join('');
-const agentDoc = (s, c) => `<article class="sdoc"><img src="assets/header.jpg" alt=""><div class="bt"><b>Vehicle account</b><span class="ur">گاڑی حساب</span></div>${docMeta(s)}${rowsHtml(agentRows(s, c))}<p class="bf">Internal statement · Afnan Enterprises</p></article>`;
+const agentDoc = (s, c) => `<article class="sdoc"><img src="assets/header.jpg?v=3" alt=""><div class="bt"><b>Vehicle account</b><span class="ur">گاڑی حساب</span></div>${docMeta(s)}${rowsHtml(agentRows(s, c))}<p class="bf">Internal statement · Afnan Enterprises</p></article>`;
 function slipDoc(s, c) {
   const u = un(s), R = [], add = (en, ur, v, k = '') => R.push({ en, ur, v, k });
   add('Vehicle number', 'گاڑی نمبر', s.vehicle || '—'); add('Number of ' + u[1], 'تعداد ' + u[2], f0(c.qty)); add('Weight per ' + u[0], 'وزن فی ' + u[2], (num(s.f.kg) || '—') + ' kg'); add('Purchase rate per ' + u[0], 'فی ' + u[2] + ' ریٹ', rs(num(s.f.rate)));
   const more = num(s.f.labour) || s.extra.some(x => x.st === 0 && num(x.amt));
   if (more) { add('Goods total', 'مال کی قیمت', rs(c.goods), 'sub'); if (num(s.f.labour)) add('Loading, packing and labour', 'لوڈنگ اور مزدوری', rs(num(s.f.labour))); s.extra.forEach(x => { if (x.st === 0 && num(x.amt)) add(x.label || 'Other cost', '', x.cur === 'USD' ? usd(num(x.amt)) : rs(num(x.amt))); }); add('Loading total', 'ٹوٹل', rs(c.load), 'tot'); }
   else add('Total', 'ٹوٹل', rs(c.goods), 'tot');
-  return `<article class="sdoc"><img src="assets/header.jpg" alt=""><div class="bt"><b>Loading slip</b><span class="ur">لوڈنگ پرچی</span></div>${docMeta(s)}${rowsHtml(R)}<p class="bf" style="font-weight:600;color:#333">Amount in words: ${esc(T.words(c.load, 'PKR'))}</p><p class="bf">Afnan Enterprises</p></article>`;
+  return `<article class="sdoc"><img src="assets/header.jpg?v=3" alt=""><div class="bt"><b>Loading slip</b><span class="ur">لوڈنگ پرچی</span></div>${docMeta(s)}${rowsHtml(R)}<p class="bf" style="font-weight:600;color:#333">Amount in words: ${esc(T.words(c.load, 'PKR'))}</p><p class="bf">Afnan Enterprises</p></article>`;
 }
 function profitStage(s) {
   const c = calc(s), head = `<div class="sth"><h2>Profit and agent account</h2><span class="ur">حساب</span></div>`;
@@ -697,8 +697,8 @@ document.addEventListener('click', async e => {
   const a = e.target.closest('[data-act]');
   if (!a) { const b = e.target.closest('#view button'); if (b && S.view === 'shipment') shipClick(b); return; }
   const act = a.dataset.act, i = S.cur, s = S.ship;
-  if (act === 'newinv') { const t0 = a.textContent; a.disabled = true; a.textContent = 'Creating…'; await newInvoice(); a.disabled = false; a.textContent = t0; }
-  else if (act === 'newship') { const t0 = a.textContent; a.disabled = true; a.textContent = 'Creating…'; await newShip(); a.disabled = false; a.textContent = t0; }
+  if (act === 'newinv') { const t0 = a.innerHTML; a.disabled = true; a.textContent = 'Creating…'; await newInvoice(); a.disabled = false; a.innerHTML = t0; }
+  else if (act === 'newship') { const t0 = a.innerHTML; a.disabled = true; a.textContent = 'Creating…'; await newShip(); a.disabled = false; a.innerHTML = t0; }
   else if (act === 'additem' && i) { i.data.items.push({ d: '', q: '', u: (i.data.items[i.data.items.length - 1] || {}).u || '', r: '' }); renderItems(); invRefresh(); scheduleSave('inv', i); const ds = $$('.it .i-d'); if (ds.length) ds[ds.length - 1].focus(); }
   else if (act === 'delitem' && i) { i.data.items.splice(+a.dataset.n, 1); renderItems(); invRefresh(); scheduleSave('inv', i); }
   else if (act === 'addadj' && i) { i.data.adj.push({ l: '', t: '+', a: '' }); renderAdj(); invRefresh(); scheduleSave('inv', i); const ls = $$('.aj .a-l'); if (ls.length) ls[ls.length - 1].focus(); }

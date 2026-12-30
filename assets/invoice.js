@@ -64,7 +64,7 @@
     const terms = d.terms != null ? d.terms : company.terms;
     const mark = st === 'draft' ? 'Draft' : st === 'cancelled' ? 'Cancelled' : st === 'paid' ? 'Paid' : '';
     return `<div class="tinv tinv-${esc(st)}">
-<img class="tinv-head" src="${base}assets/header.jpg" alt="${esc(company.name || 'Afnan Enterprises')}" crossorigin="anonymous">
+<img class="tinv-head" src="${base}assets/header.jpg?v=3" alt="${esc(company.name || 'Afnan Enterprises')}" crossorigin="anonymous">
 ${mark ? `<div class="tinv-mark tinv-mark-${esc(st)}">${mark}</div>` : ''}
 <div class="tinv-main">
  <div class="tinv-top">
@@ -88,7 +88,7 @@ ${mark ? `<div class="tinv-mark tinv-mark-${esc(st)}">${mark}</div>` : ''}
  </div>
  <p class="tinv-thanks">Thank you for your business. This is a computer-generated invoice.</p>
 </div>
-<img class="tinv-foot" src="${base}assets/footer.jpg" alt="" crossorigin="anonymous">
+<img class="tinv-foot" src="${base}assets/footer.jpg?v=3" alt="" crossorigin="anonymous">
 </div>`;
   }
   window.OfficeInvoice = { render, totals, money, fmt, words, num, esc, fdate, CUR };
