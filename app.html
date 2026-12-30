@@ -7,10 +7,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Afnan Enterprises · Office">
 <meta property="og:description" content="Invoices, shipments and reports for Afnan Enterprises.">
-<meta property="og:image" content="https://mohtashimkhan469-lab.github.io/afnan-enterprises/assets/og.jpg">
+<meta property="og:image" content="https://mohtashimkhan469-lab.github.io/afnan-enterprises/assets/og.jpg?v=3">
 <meta name="theme-color" content="#002359">
-<link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="icon" href="assets/favicon.png?v=3">
+<link rel="apple-touch-icon" href="assets/logo.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&family=Noto+Nastaliq+Urdu:wght@400&display=swap">
 <link rel="stylesheet" href="assets/invoice.css">
@@ -55,7 +55,7 @@ a{color:var(--n2)}
 .code{font:700 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;text-align:center}
 </style>
 <section id="auth" hidden>
-<div class="acard"><img src="assets/header.jpg" alt="Afnan Enterprises, Import and Export">
+<div class="acard"><img src="assets/header.jpg?v=3" alt="Afnan Enterprises, Import and Export">
 <div class="abody" id="authBody"></div></div>
 </section>
 
@@ -171,7 +171,7 @@ dialog h2{font-size:21px;margin-bottom:10px}
 </style>
 <div id="shell" hidden>
 <header id="top"><div class="in">
-<a class="brand" href="#/"><img src="assets/logo.png" alt=""><span><b>Afnan Enterprises</b><small>OFFICE · INVOICES &amp; SHIPMENTS</small></span></a>
+<a class="brand" href="#/"><img src="assets/logo.png?v=3" alt=""><span><b>Afnan Enterprises</b><small>OFFICE · INVOICES &amp; SHIPMENTS</small></span></a>
 <nav class="main" aria-label="Main"><a href="#/" data-nav="home">Dashboard</a><a href="#/invoices" data-nav="invoices">Invoices</a><a href="#/shipments" data-nav="shipments">Shipments</a><a href="#/reports" data-nav="reports">Reports</a><a href="#/settings" data-nav="settings">Settings</a></nav>
 <div class="who"><button type="button" id="meBtn" title="Sign out"></button></div>
 </div></header>
@@ -227,7 +227,7 @@ h3.sm{font-size:17px;margin:0 0 12px;display:flex;justify-content:space-between;
 h3.sm .ur{font-size:14px;color:var(--mut);font-family:'Noto Nastaliq Urdu',serif}
 .outs{margin-top:18px;border-top:2px solid var(--n)}
 .out{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.out .ur{color:var(--mut);font-size:13px;margin-inline-start:8px}
+.out .ur{color:var(--mut);font-size:13px;margin-left:8px}
 .out b{font-weight:800;font-size:17px;text-align:end}
 .out.big b{font-size:22px;color:var(--n)}.out.big b.pos{color:var(--ok)}.out.big b.neg{color:var(--bad)}
 .slip{margin-top:20px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px 14px;background:#fff}
@@ -280,6 +280,24 @@ h3.sm .ur{font-size:14px;color:var(--mut);font-family:'Noto Nastaliq Urdu',serif
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea .sdoc{box-shadow:none;max-width:760px;margin:0 auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:10mm}}
 </style>
 
+<style>
+/* Urdu beside English */
+.u2{font-size:12px;line-height:1.9;color:var(--mut);display:inline-block}
+.f>span:has(>.u2),.sec>h3:has(>.u2){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px}
+.f>span>.u2{font-size:13px}.sec>h3>.u2{font-size:15px}
+.sec>p>.u2,.ph p>.u2,.tip>.u2,.abody p>.u2,#sum .dim>.u2,#sum .warn>.u2,.pnl p>.u2{display:block;width:fit-content;margin:0}
+.ph h1>.u2,.abody h2>.u2,#dlgT>.u2{font-size:.62em;margin-left:12px;color:#9a6d00}
+.panel h3>.u2{font-size:14px;margin:0 auto 0 10px}
+.btn>.u2,.mtabs .u2,.pills .u2,.chip>.u2,.alinks .u2,#tAct>.u2{color:inherit;opacity:.85;margin-left:6px;line-height:1.7}
+.btn>.u2{margin:0}.chip>.u2{font-size:10.5px}
+nav.main a{text-align:center;line-height:1.15;padding-block:6px}nav.main a>.u2{display:block;color:var(--g2);font-size:11px;line-height:1.75}
+#tabs a>.u2{font-size:10.5px;line-height:1.5}
+.kpi>span>.u2,.kpi>small>.u2,.sbar .u2,.out .u2,.totbox .u2,.irow.head .u2,.it-h .u2,.scf .u2,#tMsg>.u2,.acts .ok>.u2,.rt td .u2,.empty>.u2,.chk>.u2,.plate .u2,.c-cust .u2,.scard h3 .u2,.pnl h4 .u2,.panel h3 a .u2{margin-left:8px}
+.kpi>span>.u2,.kpi>small>.u2{display:inline-block!important;font-size:12.5px!important;font-weight:400;margin-top:0}
+.irow.head .u2,.it-h .u2,.rt th .u2,.eq small .u2{display:block;margin:0;width:fit-content}
+.irow.head .n .u2,.rt th.n .u2,.it-h span:nth-child(5) .u2{margin-left:auto}
+#sum .u2,#tMsg>.u2{color:var(--g2)}
+</style>
 <dialog id="dlg"><h2 id="dlgT"></h2><div id="dlgB"></div><div class="dacts" id="dlgA"></div></dialog>
 <div id="toast" hidden role="status"><span id="tMsg"></span><button id="tAct" type="button" hidden>Undo</button></div>
 <datalist id="units"><option value="Carton"><option value="Bag"><option value="Crate"><option value="Box"><option value="Kg"><option value="Ton"><option value="Container"><option value="Truck"><option value="Piece"><option value="Lot"></datalist>
@@ -289,7 +307,8 @@ h3.sm .ur{font-size:14px;color:var(--mut);font-family:'Noto Nastaliq Urdu',serif
 
 <script src="assets/config.js"></script>
 <script src="assets/vendor/supabase.min.js"></script>
-<script src="assets/invoice.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/invoice.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script src="assets/urdu.js?v=3"></script>
 </body>
 </html>
